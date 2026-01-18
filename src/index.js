@@ -731,16 +731,17 @@ function getDashboardHTML() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feedback Dashboard</title>
   <style>
+    /* v2.0 - Slack widget removed */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f5f7fa;
+      background: #f5f5f5;
       padding: 2rem;
-      color: #2d3748;
+      color: #1f2937;
     }
     .container { max-width: 1400px; margin: 0 auto; }
-    h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #1a202c; }
-    .subtitle { color: #718096; margin-bottom: 2rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #000; }
+    .subtitle { color: #6b7280; margin-bottom: 2rem; }
     
     .controls {
       display: flex;
@@ -750,20 +751,20 @@ function getDashboardHTML() {
     }
     button {
       padding: 0.75rem 1.5rem;
-      background: #3182ce;
+      background: #f38020;
       color: white;
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
       cursor: pointer;
       font-size: 0.95rem;
       font-weight: 600;
       transition: all 0.2s;
     }
-    button:hover { background: #2c5282; }
-    button.primary { background: #10b981; }
-    button.primary:hover { background: #059669; }
-    button.secondary { background: #8b5cf6; }
-    button.secondary:hover { background: #7c3aed; }
+    button:hover { background: #d66d1a; }
+    button.primary { background: #f38020; }
+    button.primary:hover { background: #d66d1a; }
+    button.secondary { background: #000; }
+    button.secondary:hover { background: #333; }
     
     .kpi-grid {
       display: grid;
@@ -776,14 +777,15 @@ function getDashboardHTML() {
       padding: 1.5rem;
       border-radius: 8px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-left: 4px solid #f38020;
     }
     .kpi-value {
       font-size: 2.5rem;
       font-weight: bold;
-      color: #2b6cb0;
+      color: #f38020;
     }
     .kpi-label {
-      color: #718096;
+      color: #6b7280;
       font-size: 0.875rem;
       margin-top: 0.5rem;
     }
@@ -834,7 +836,7 @@ function getDashboardHTML() {
     .badge-open { background: #bee3f8; color: #2c5282; }
     .badge-closed { background: #c6f6d5; color: #2f855a; }
     .badge-in_progress { background: #feebc8; color: #c05621; }
-    .badge-planned { background: #e9d8fd; color: #6b46c1; }
+    .badge-testing { background: #e9d8fd; color: #6b46c1; }
     .badge-backlog { background: #e2e8f0; color: #4a5568; }
     
     .filters {
@@ -888,7 +890,7 @@ function getDashboardHTML() {
     }
     .bar-fill {
       height: 100%;
-      background: #4299e1;
+      background: #f38020;
       transition: width 0.3s;
     }
     .bar-value {
@@ -896,7 +898,7 @@ function getDashboardHTML() {
       text-align: right;
       font-size: 0.875rem;
       font-weight: 600;
-      color: #2d3748;
+      color: #000;
     }
     
     .pie-chart {
@@ -1018,11 +1020,11 @@ function getDashboardHTML() {
     .side-panel.active { right: 0; }
     .side-panel-header {
       padding: 1.5rem;
-      border-bottom: 2px solid #e2e8f0;
+      border-bottom: 2px solid #e5e7eb;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #667eea;
+      background: #f38020;
       color: white;
     }
     .side-panel-content {
@@ -1030,7 +1032,7 @@ function getDashboardHTML() {
     }
     .side-panel-close {
       background: white;
-      color: #667eea;
+      color: #f38020;
       border: none;
       width: 32px;
       height: 32px;
@@ -1039,70 +1041,74 @@ function getDashboardHTML() {
       font-size: 1.25rem;
     }
     
-    .slack-widget {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: 60px;
-      height: 60px;
-      background: #4A154B;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      transition: transform 0.2s;
-      z-index: 999;
-    }
-    .slack-widget:hover { transform: scale(1.1); }
-    .slack-widget svg {
-      width: 32px;
-      height: 32px;
-      fill: white;
-    }
-    
     .ticket-link {
-      color: #3182ce;
+      color: #2563eb;
       text-decoration: none;
       font-weight: 600;
       font-family: monospace;
     }
     .ticket-link:hover {
       text-decoration: underline;
+      color: #1d4ed8;
     }
     
     .status-actions {
       display: flex;
+      align-items: center;
       gap: 0.5rem;
       margin-top: 1rem;
     }
     .status-btn {
-      padding: 0.5rem 1rem;
-      border: 1px solid #cbd5e0;
-      background: white;
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      background: #f3f4f6;
+      color: #9ca3af;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .status-btn:hover:not(.active) {
+      background: #e5e7eb;
+      border-color: #d1d5db;
     }
     .status-btn.active {
-      background: #667eea;
+      background: #f38020;
       color: white;
-      border-color: #667eea;
+      border-color: #f38020;
+    }
+    .status-btn.completed {
+      background: white;
+      color: #6b7280;
+      border-color: #d1d5db;
+    }
+    .status-arrow {
+      color: #d1d5db;
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
     
     .ai-insight-box {
-      background: #f7fafc;
+      background: #fef3e7;
       padding: 1rem;
       border-radius: 8px;
       margin-top: 1rem;
-      border-left: 4px solid #667eea;
+      border-left: 4px solid #f38020;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>📊 Feedback Dashboard</h1>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+      <h1>📊 Feedback Dashboard</h1>
+      <button onclick="openSlackModal()" style="background: #4A154B; color: white; padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M6 15a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2h2v2zm1 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2a2 2 0 0 1-2-2v-5zm2-8a2 2 0 0 1-2-2a2 2 0 0 1 2-2a2 2 0 0 1 2 2v2H9zm0 1a2 2 0 0 1 2 2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2a2 2 0 0 1 2-2h5zm8 2a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-2v-2zm-1 0a2 2 0 0 1-2 2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2a2 2 0 0 1 2 2v5zm-2 8a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2v-2h2zm0-1a2 2 0 0 1-2-2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-5z"/></svg>
+        Daily Slack Digest
+      </button>
+    </div>
     <p class="subtitle">Real-time feedback analytics and triage</p>
     
     <div class="controls">
@@ -1163,7 +1169,7 @@ function getDashboardHTML() {
     <div class="section">
       <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
         <span>🏷️ Top Themes</span>
-        <button onclick="openInsightsModal()" style="background: #667eea; color: white; padding: 0.5rem 1rem; font-size: 0.875rem;">🤖 AI Insights</button>
+        <button onclick="openInsightsModal()" style="background: #f38020; color: white; padding: 0.5rem 1rem; font-size: 0.875rem;">🤖 AI Insights</button>
       </div>
       <div id="themesList" class="theme-list"></div>
     </div>
@@ -1187,7 +1193,7 @@ function getDashboardHTML() {
           <option value="">All Statuses</option>
           <option value="open">Open</option>
           <option value="in_progress">In Progress</option>
-          <option value="planned">Planned</option>
+          <option value="testing">Testing</option>
           <option value="closed">Closed</option>
         </select>
         <button onclick="applyFilters()">Apply Filters</button>
@@ -1221,7 +1227,7 @@ function getDashboardHTML() {
     <div id="insightsModal" class="modal">
       <div class="modal-content">
         <button class="modal-close" onclick="closeInsightsModal()">×</button>
-        <h2 style="margin-bottom: 1rem; color: #667eea;">🤖 AI-Powered Insights</h2>
+        <h2 style="margin-bottom: 1rem; color: #f38020;">🤖 AI-Powered Insights</h2>
         <div id="insightsContent">Loading...</div>
       </div>
     </div>
@@ -1243,10 +1249,6 @@ function getDashboardHTML() {
         <button class="side-panel-close" onclick="closeFeedbackPanel()">×</button>
       </div>
       <div class="side-panel-content" id="panelContent"></div>
-    </div>
-    
-    <div class="slack-widget" onclick="openSlackModal()">
-      <svg viewBox="0 0 24 24"><path d="M6 15a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2h2v2zm1 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2a2 2 0 0 1-2-2v-5zm2-8a2 2 0 0 1-2-2a2 2 0 0 1 2-2a2 2 0 0 1 2 2v2H9zm0 1a2 2 0 0 1 2 2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2a2 2 0 0 1 2-2h5zm8 2a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-2v-2zm-1 0a2 2 0 0 1-2 2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2a2 2 0 0 1 2 2v5zm-2 8a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2v-2h2zm0-1a2 2 0 0 1-2-2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-5z"/></svg>
     </div>
   </div>
 
@@ -1621,24 +1623,37 @@ function getDashboardHTML() {
       
       const isOpen = item.status === 'open';
       const isInProgress = item.status === 'in_progress';
-      const isPlanned = item.status === 'planned';
+      const isTesting = item.status === 'testing';
       const isClosed = item.status === 'closed';
+      
+      // Determine button states (completed, active, or pending)
+      const statuses = ['open', 'in_progress', 'testing', 'closed'];
+      const currentIndex = statuses.indexOf(item.status);
+      
+      const getButtonClass = (status, index) => {
+        if (status === item.status) return 'status-btn active';
+        if (index < currentIndex) return 'status-btn completed';
+        return 'status-btn';
+      };
       
       content.innerHTML = 
         '<div><strong>Product:</strong> ' + escapeHtml(item.product_area) + '</div>' +
         '<div style="margin-top: 0.5rem;"><strong>Source:</strong> ' + escapeHtml(item.source) + '</div>' +
         '<div style="margin-top: 0.5rem;"><strong>Severity:</strong> ' + getSeverityBadge(item.severity) + '</div>' +
         '<div style="margin-top: 0.5rem;"><strong>Created:</strong> ' + formatDate(item.created_at) + '</div>' +
-        '<div style="margin-top: 1rem;"><strong>Full Content:</strong></div>' +
-        '<div style="margin-top: 0.5rem; padding: 1rem; background: #f7fafc; border-radius: 6px; line-height: 1.6;">' + escapeHtml(item.content) + '</div>' +
-        aiInsight +
         '<div style="margin-top: 1.5rem;"><strong>Update Status:</strong></div>' +
         '<div class="status-actions">' +
-          '<button class="status-btn ' + (isOpen ? 'active' : '') + '" onclick="updateStatus(' + id + ', &#39;open&#39;)">Open</button>' +
-          '<button class="status-btn ' + (isInProgress ? 'active' : '') + '" onclick="updateStatus(' + id + ', &#39;in_progress&#39;)">In Progress</button>' +
-          '<button class="status-btn ' + (isPlanned ? 'active' : '') + '" onclick="updateStatus(' + id + ', &#39;planned&#39;)">Planned</button>' +
-          '<button class="status-btn ' + (isClosed ? 'active' : '') + '" onclick="updateStatus(' + id + ', &#39;closed&#39;)">Closed</button>' +
-        '</div>';
+          '<button class="' + getButtonClass('open', 0) + '" onclick="updateStatus(' + id + ', &#39;open&#39;)">' + (isOpen ? '● ' : '') + 'Open</button>' +
+          '<div class="status-arrow">→</div>' +
+          '<button class="' + getButtonClass('in_progress', 1) + '" onclick="updateStatus(' + id + ', &#39;in_progress&#39;)">' + (isInProgress ? '● ' : '') + 'In Progress</button>' +
+          '<div class="status-arrow">→</div>' +
+          '<button class="' + getButtonClass('testing', 2) + '" onclick="updateStatus(' + id + ', &#39;testing&#39;)">' + (isTesting ? '● ' : '') + 'Testing</button>' +
+          '<div class="status-arrow">→</div>' +
+          '<button class="' + getButtonClass('closed', 3) + '" onclick="updateStatus(' + id + ', &#39;closed&#39;)">' + (isClosed ? '● ' : '') + 'Closed</button>' +
+        '</div>' +
+        '<div style="margin-top: 1.5rem;"><strong>Full Content:</strong></div>' +
+        '<div style="margin-top: 0.5rem; padding: 1rem; background: #f7fafc; border-radius: 6px; line-height: 1.6;">' + escapeHtml(item.content) + '</div>' +
+        aiInsight;
     }
 
     function closeFeedbackPanel() {
@@ -1723,7 +1738,7 @@ function getDashboardHTML() {
           html += '<li style="margin: 0.25rem 0;">' + action + '</li>';
         });
         html += '</ul></div>';
-        html += '<div style="background: #f7fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid #667eea;"><strong style="font-size: 1.1rem;">Customer Sentiment:</strong><p style="margin: 0.5rem 0 0 0;">' + insights.customer_sentiment + '</p></div>';
+        html += '<div style="background: #fef3e7; padding: 1rem; border-radius: 8px; border-left: 4px solid #f38020;"><strong style="font-size: 1.1rem;">Customer Sentiment:</strong><p style="margin: 0.5rem 0 0 0;">' + insights.customer_sentiment + '</p></div>';
         html += '</div>';
         
         document.getElementById('insightsContent').innerHTML = html;
@@ -1738,41 +1753,124 @@ function getDashboardHTML() {
         const data = await res.json();
         const digest = data.digest;
         
-        let html = '<div style="line-height: 1.8;">';
-        html += '<div style="background: #4A154B; color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">';
-        html += '<p style="margin: 0;">' + digest.message + '</p>';
-        html += '</div>';
+        // Calculate stats
+        const now = new Date();
+        const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+        const twoDaysAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000);
         
-        html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">';
-        html += '<div style="background: #f7fafc; padding: 1rem; border-radius: 8px; text-align: center;">';
-        html += '<div style="font-size: 2rem; font-weight: bold; color: #667eea;">24h</div>';
-        html += '<div style="color: #718096; font-size: 0.875rem;">New Feedback</div>';
-        html += '</div>';
-        html += '<div style="background: #fed7d7; padding: 1rem; border-radius: 8px; text-align: center;">';
-        html += '<div style="font-size: 2rem; font-weight: bold; color: #c53030;">🚨 ' + digest.urgent_items + '</div>';
-        html += '<div style="color: #991b1b; font-size: 0.875rem;">Urgent Items</div>';
-        html += '</div>';
-        html += '</div>';
+        const last24h = allItems.filter(item => new Date(item.created_at) >= yesterday);
+        const highSev = allItems.filter(item => item.severity === 'high' && item.status === 'open');
+        const newToday = last24h.length;
+        const resolvedYesterday = allItems.filter(item => item.status === 'closed' && new Date(item.created_at) >= yesterday).length;
+        const inProgress = allItems.filter(item => item.status === 'in_progress').length;
+        const urgentOlderThan48h = allItems.filter(item => 
+          item.severity === 'high' && 
+          item.status === 'open' && 
+          new Date(item.created_at) < twoDaysAgo
+        ).length;
         
-        html += '<div style="margin-bottom: 1rem;"><strong>Key Highlights:</strong><ul style="margin: 0.5rem 0; padding-left: 1.5rem;">';
-        digest.highlights.forEach(h => {
-          html += '<li style="margin: 0.25rem 0;">' + h + '</li>';
+        // Count high severity by product
+        const highByProduct = {};
+        highSev.forEach(item => {
+          highByProduct[item.product_area] = (highByProduct[item.product_area] || 0) + 1;
         });
-        html += '</ul></div>';
+        const highSevBreakdown = Object.entries(highByProduct)
+          .map(([prod, count]) => count + ' ' + prod)
+          .join(', ');
         
-        html += '<div style="background: #fef3c7; padding: 1rem; border-radius: 8px; border-left: 4px solid #f59e0b; margin-bottom: 1rem;">';
-        html += '<strong>Action Required:</strong><p style="margin: 0.5rem 0 0 0;">' + digest.action_required + '</p>';
+        // Get top themes
+        const themeCounts = {};
+        last24h.forEach(item => {
+          if (item.theme) {
+            themeCounts[item.theme] = (themeCounts[item.theme] || 0) + 1;
+          }
+        });
+        const topThemes = Object.entries(themeCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3);
+        
+        let html = '<div style="line-height: 1.8;">';
+        
+        // Header
+        html += '<div style="background: linear-gradient(135deg, #f38020 0%, #d66d1a 100%); color: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center;">';
+        html += '<h3 style="margin: 0; font-size: 1.5rem;">🧠 Daily Feedback Summary</h3>';
+        html += '<p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.875rem;">Last 24 hours</p>';
         html += '</div>';
         
-        html += '<div style="background: #f7fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid #3b82f6;">';
-        html += '<strong>Trends:</strong><p style="margin: 0.5rem 0 0 0;">' + digest.trends + '</p>';
+        // Overview
+        html += '<div style="background: white; border: 2px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">';
+        html += '<h4 style="margin: 0 0 1rem 0; color: #000;">📊 Overview</h4>';
+        html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.875rem;">';
+        html += '<div>• Total feedback: <strong>' + allItems.length + '</strong></div>';
+        html += '<div>• High severity: <strong style="color: #dc2626;">' + highSev.length + '</strong></div>';
+        html += '<div>• New today: <strong style="color: #f38020;">' + newToday + '</strong></div>';
+        html += '<div>• In progress: <strong style="color: #f59e0b;">' + inProgress + '</strong></div>';
+        html += '</div>';
+        html += '</div>';
+        
+        // Urgent items
+        html += '<div style="background: #fef2f2; border: 2px solid #fecaca; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">';
+        html += '<h4 style="margin: 0 0 1rem 0; color: #dc2626;">🔥 Urgent / High Priority</h4>';
+        html += '<div style="font-size: 0.875rem; line-height: 1.8;">';
+        html += '<div>• <strong>' + highSev.length + '</strong> high-severity items open';
+        if (highSevBreakdown) {
+          html += ' (' + highSevBreakdown + ')';
+        }
+        html += '</div>';
+        html += '<div>• ';
+        if (urgentOlderThan48h > 0) {
+          html += '⚠️ <strong style="color: #dc2626;">' + urgentOlderThan48h + '</strong> unresolved urgent items older than 48h';
+        } else {
+          html += '✅ No unresolved urgent items older than 48h';
+        }
+        html += '</div>';
+        html += '</div>';
+        html += '</div>';
+        
+        // Status changes
+        html += '<div style="background: white; border: 2px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">';
+        html += '<h4 style="margin: 0 0 1rem 0; color: #000;">📈 Status Changes</h4>';
+        html += '<div style="font-size: 0.875rem; line-height: 1.8;">';
+        html += '<div>• ✅ Resolved yesterday: <strong>' + resolvedYesterday + '</strong></div>';
+        html += '<div>• 🟡 In progress: <strong>' + inProgress + '</strong></div>';
+        html += '<div>• 🆕 Newly opened today: <strong>' + newToday + '</strong></div>';
+        html += '</div>';
+        html += '</div>';
+        
+        // Key themes
+        html += '<div style="background: #fef3e7; border: 2px solid #fed7aa; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">';
+        html += '<h4 style="margin: 0 0 1rem 0; color: #f38020;">🎯 Key Themes (Last 24h)</h4>';
+        html += '<div style="font-size: 0.875rem; line-height: 1.8;">';
+        if (topThemes.length > 0) {
+          topThemes.forEach(([theme, count]) => {
+            html += '<div>• ' + theme.replace(/_/g, ' ') + ' – <strong>' + count + '</strong> mentions</div>';
+          });
+        } else {
+          html += '<div>• No clear themes in last 24h</div>';
+        }
+        html += '</div>';
+        html += '</div>';
+        
+        // Tickets & Actions
+        const ticketsCreated = highSev.filter(item => item.ticket_number).length;
+        html += '<div style="background: white; border: 2px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">';
+        html += '<h4 style="margin: 0 0 1rem 0; color: #000;">🧾 Tickets & Actions</h4>';
+        html += '<div style="font-size: 0.875rem; line-height: 1.8;">';
+        html += '<div>• <strong>' + ticketsCreated + '</strong> tickets auto-created for high severity</div>';
+        html += '<div>• ' + (urgentOlderThan48h > 0 ? '⚠️ <strong>' + urgentOlderThan48h + '</strong> items need escalation' : '✅ No escalations required') + '</div>';
+        html += '</div>';
+        html += '</div>';
+        
+        // CTA
+        html += '<div style="text-align: center; margin-top: 1.5rem;">';
+        html += '<a href="https://feedback-dashboard.vanda-denisha.workers.dev" target="_blank" style="display: inline-block; background: #f38020; color: white; padding: 0.875rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600;">👉 View Full Dashboard</a>';
         html += '</div>';
         
         html += '</div>';
         
         document.getElementById('slackContent').innerHTML = html;
       } catch (err) {
-        document.getElementById('slackContent').innerHTML = '<div style="color: #c53030;">Error: ' + err.message + '</div>';
+        document.getElementById('slackContent').innerHTML = '<div style="color: #dc2626;">Error: ' + err.message + '</div>';
       }
     }
 
